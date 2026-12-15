@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "3-coloring of any 27 consecutive positive integers",
+      "id": "block",
+      "lean_fragment": "∀ c : Fin 27 → Fin 3,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "4-term",
+      "id": "terms",
+      "lean_fragment": "∃ i j k l : Fin 27,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "monochromatic",
+      "id": "color",
+      "lean_fragment": "c i = c j ∧ c j = c k ∧ c k = c l",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$ F $-diffsequence",
+      "id": "gap",
+      "lean_fragment": "def fibGap1825 (i j : Fin 27) : Prop :=\n  i < j ∧ ∃ n : ℕ, 0 < n ∧ j.val = i.val + Nat.fib n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "4-term $ F $-diffsequence",
+      "id": "successive",
+      "lean_fragment": "fibGap1825 i j ∧ fibGap1825 j k ∧ fibGap1825 k l",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-fd1f95085dd3b138ca4e5eab24c5aace310aab3e",
+  "reading": {
+    "en": {
+      "contribution": "A fixed finite interval already forces a short monochromatic sequence even though three colors can prevent arbitrarily long ones. Giving each step its own Fibonacci index preserves the distinction from an arithmetic progression.",
+      "credit": "Bruce M. Landman and Aaron Robertson are the authors listed for the Open Problem Garden entry. Its fourth discussion paragraph records this finite result as known without identifying a separate proof or its author.",
+      "motivation": "How long must a block of consecutive integers be to force four terms of one color connected by Fibonacci steps? The source gives a sufficient length.",
+      "statement": "In every coloring of any block of 27 consecutive positive integers with three available colors, there are four strictly increasing integers of one color for which each of the three successive gaps is a positive Fibonacci number.",
+      "title": "Four terms of one color with Fibonacci gaps in every block of twenty-seven integers"
+    },
+    "zh": {
+      "contribution": "三种颜色可以阻止任意长的同色序列出现，但一个固定长度的区间已经能保证短序列存在。每个相邻差独立选取斐波那契下标，保留了与等差数列的区别。",
+      "credit": "Open Problem Garden 将此条目署名为 Bruce M. Landman 和 Aaron Robertson。讨论部分第四段把这个有限结论列为已知事实，未单独注明证明出处或证明者。",
+      "motivation": "给连续正整数染色时，多长的区间能保证选出同色四项，且每一步都是斐波那契数？原文给出一个充分长度。",
+      "statement": "任取连续 27 个正整数，用三种可选颜色任意染色，总能从中选出严格递增的四个同色数，使三个相邻差各自都是正斐波那契数。",
+      "title": "连续二十七个正整数三染色中的同色四项斐波那契差序列"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-154820-F31A-MonochromaticFibonacciGapsInTwentySevenConsecutiveIntegers",
+  "review_scope": {
+    "boundary_cases": "The first and last offsets may be used. Strict order precludes repetitions and zero gaps. The two positive indices producing one are harmless. The largest admissible gap is 21 because the next Fibonacci number is 34.",
+    "correspondence": {
+      "conclusion": "The three adjacent color equalities put all four offsets in one class. The three separate gap predicates impose strict order and allow different Fibonacci steps.",
+      "correspondence": "Adding b to every offset preserves the three differences and the colors, giving a witness on the original block. Conversely take the block starting at one, assign each position the color of its offset and subtract one from a witness. This recovers the exact finite proposition.",
+      "definitions": "The first discussion paragraph defines a diffsequence by membership of each successive difference in the prescribed set. Here each witness index is positive, and the later offset is the earlier offset plus its Fibonacci value.",
+      "hypotheses": "For a block starting at a positive integer b, pull its coloring back along i ↦ b + i. The map is an order-preserving bijection onto the block, including its two endpoints.",
+      "reviewer": "site-review--DpBnSoVkkJ9a4f7--3i-xvghUEGUX2FMNlDgWac0zE",
+      "scope": "The source states a sufficient length. The target does not ask for minimality or for arbitrarily long sequences. The bibliography’s citation for six-color inaccessibility belongs to the preceding paragraph. The finite assertion carries no separate proof citation.",
+      "source_statement": "The fourth discussion paragraph asserts the existence of a monochromatic four-term Fibonacci diffsequence under every three-coloring of any twenty-seven consecutive positive integers."
+    },
+    "dependencies": "The input needs Mathlib.Data.Nat.Fib.Basic, natural-number order and arithmetic, and finite index types. The independent enumeration supplies no hypothesis to Lean.",
+    "domains": "The type Fin 27 indexes offsets from zero through twenty-six in an arbitrary positive block. A function to Fin 3 assigns one of three labels to each offset.",
+    "nonvacuity": "A constant coloring admits offsets 0, 1, 2, 3. With a nonconstant coloring the witness must still have one color throughout. The independent computation recorded in the search evidence confirms the finite claim.",
+    "preparer": "site-publication-fd1f95085dd3b138ca4e5eab24c5aace310aab3e",
+    "reviewer": "site-review--DpBnSoVkkJ9a4f7--3i-xvghUEGUX2FMNlDgWac0zE",
+    "source_sha256": "e1679dbe2e8e021aac9247e683366ab37afbdfb440819fe91d2ea7c3b4d398ce",
+    "target_digest": "b22e6dff152924592a8c978afbc2cddfbe2bba08b1b756508ebd1a6bde3bb7a8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bruce M. Landman",
+      "Aaron Robertson"
+    ],
+    "locator": "Open Problem Garden, node 1825, Discussion, fourth paragraph on 27 consecutive positive integers",
+    "path": "README.md",
+    "prior_credit": "Bruce M. Landman and Aaron Robertson are the authors listed for the Open Problem Garden entry. Its fourth discussion paragraph records this finite result as known without identifying a separate proof or its author.",
+    "revision": "fd1f95085dd3b138ca4e5eab24c5aace310aab3e",
+    "sha256": "e1679dbe2e8e021aac9247e683366ab37afbdfb440819fe91d2ea7c3b4d398ce"
+  },
+  "source_digest": "e1679dbe2e8e021aac9247e683366ab37afbdfb440819fe91d2ea7c3b4d398ce",
+  "sources": {
+    "README.md": {
+      "sha256": "e1679dbe2e8e021aac9247e683366ab37afbdfb440819fe91d2ea7c3b4d398ce"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Fib.Basic\n\ndef fibGap1825 (i j : Fin 27) : Prop :=\n  i < j ∧ ∃ n : ℕ, 0 < n ∧ j.val = i.val + Nat.fib n\n\ndef wishpool_target_prop : Prop :=\n  ∀ c : Fin 27 → Fin 3,\n    ∃ i j k l : Fin 27,\n      c i = c j ∧ c j = c k ∧ c k = c l ∧\n      fibGap1825 i j ∧ fibGap1825 j k ∧ fibGap1825 k l\n",
+    "state": "preparing",
+    "target_digest": "b22e6dff152924592a8c978afbc2cddfbe2bba08b1b756508ebd1a6bde3bb7a8"
+  },
+  "target_id": "proposition"
+}

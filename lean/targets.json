@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "b22e6dff152924592a8c978afbc2cddfbe2bba08b1b756508ebd1a6bde3bb7a8",
-      "source": {
-        "revision": "fd1f95085dd3b138ca4e5eab24c5aace310aab3e",
-        "path": "README.md",
-        "sha256": "e1679dbe2e8e021aac9247e683366ab37afbdfb440819fe91d2ea7c3b4d398ce",
-        "authors": [
-          "Bruce M. Landman",
-          "Aaron Robertson"
-        ],
-        "locator": "Open Problem Garden, node 1825, Discussion, fourth paragraph on 27 consecutive positive integers",
-        "prior_credit": "Bruce M. Landman and Aaron Robertson are the authors listed for the Open Problem Garden entry. Its fourth discussion paragraph records this finite result as known without identifying a separate proof or its author."
-      },
       "reading": {
         "en": {
           "statement": "In every coloring of any block of 27 consecutive positive integers with three available colors, there are four strictly increasing integers of one color for which each of the three successive gaps is a positive Fibonacci number.",
@@ -36,7 +23,44 @@
           "title": "连续二十七个正整数三染色中的同色四项斐波那契差序列",
           "value": "三种颜色可以阻止任意长的同色序列出现，但一个固定长度的区间已经能保证短序列存在。每个相邻差独立选取斐波那契下标，保留了与等差数列的区别。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The first and last offsets may be used. Strict order precludes repetitions and zero gaps. The two positive indices producing one are harmless. The largest admissible gap is 21 because the next Fibonacci number is 34.",
+        "correspondence": {
+          "conclusion": "The three adjacent color equalities put all four offsets in one class. The three separate gap predicates impose strict order and allow different Fibonacci steps.",
+          "correspondence": "Adding b to every offset preserves the three differences and the colors, giving a witness on the original block. Conversely take the block starting at one, assign each position the color of its offset and subtract one from a witness. This recovers the exact finite proposition.",
+          "definitions": "The first discussion paragraph defines a diffsequence by membership of each successive difference in the prescribed set. Here each witness index is positive, and the later offset is the earlier offset plus its Fibonacci value.",
+          "hypotheses": "For a block starting at a positive integer b, pull its coloring back along i ↦ b + i. The map is an order-preserving bijection onto the block, including its two endpoints.",
+          "reviewer": "site-review--DpBnSoVkkJ9a4f7--3i-xvghUEGUX2FMNlDgWac0zE",
+          "scope": "The source states a sufficient length. The target does not ask for minimality or for arbitrarily long sequences. The bibliography’s citation for six-color inaccessibility belongs to the preceding paragraph. The finite assertion carries no separate proof citation.",
+          "source_statement": "The fourth discussion paragraph asserts the existence of a monochromatic four-term Fibonacci diffsequence under every three-coloring of any twenty-seven consecutive positive integers."
+        },
+        "dependencies": "The input needs Mathlib.Data.Nat.Fib.Basic, natural-number order and arithmetic, and finite index types. The independent enumeration supplies no hypothesis to Lean.",
+        "domains": "The type Fin 27 indexes offsets from zero through twenty-six in an arbitrary positive block. A function to Fin 3 assigns one of three labels to each offset.",
+        "evidence": {
+          "audit_sha256": "22184d057649092ac2f44887754b51d83bf5132ab964875fe334ad7e70013516",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ee9b3516cfee3ef83dd0519658312e47fbd5a58070047aa8a43959c70deac054"
+        },
+        "nonvacuity": "A constant coloring admits offsets 0, 1, 2, 3. With a nonconstant coloring the witness must still have one color throughout. The independent computation recorded in the search evidence confirms the finite claim.",
+        "preparer": "site-publication-fd1f95085dd3b138ca4e5eab24c5aace310aab3e",
+        "reviewer": "site-review--DpBnSoVkkJ9a4f7--3i-xvghUEGUX2FMNlDgWac0zE",
+        "source_sha256": "e1679dbe2e8e021aac9247e683366ab37afbdfb440819fe91d2ea7c3b4d398ce",
+        "target_digest": "b22e6dff152924592a8c978afbc2cddfbe2bba08b1b756508ebd1a6bde3bb7a8"
+      },
+      "source": {
+        "authors": [
+          "Bruce M. Landman",
+          "Aaron Robertson"
+        ],
+        "locator": "Open Problem Garden, node 1825, Discussion, fourth paragraph on 27 consecutive positive integers",
+        "path": "README.md",
+        "prior_credit": "Bruce M. Landman and Aaron Robertson are the authors listed for the Open Problem Garden entry. Its fourth discussion paragraph records this finite result as known without identifying a separate proof or its author.",
+        "revision": "fd1f95085dd3b138ca4e5eab24c5aace310aab3e",
+        "sha256": "e1679dbe2e8e021aac9247e683366ab37afbdfb440819fe91d2ea7c3b4d398ce"
+      },
+      "state": "ready",
+      "target_digest": "b22e6dff152924592a8c978afbc2cddfbe2bba08b1b756508ebd1a6bde3bb7a8"
     }
   }
 }

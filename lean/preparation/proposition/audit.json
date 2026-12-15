@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "位置零对应区间首项，二十六对应末项，均可以入选。",
+      "clause": "block",
+      "conclusion": "对有限位置的全称命题覆盖每个平移和每个可能的染色。",
+      "definitions": "有限位置由零至二十六表示，三个颜色值对应三种标签。",
+      "dependencies": "有限序号的自然数值和区间平移互逆，只需比较位置差。",
+      "hypotheses": "任取正起点并加上位置得到原区间，平移保留顺序和差值。",
+      "nonvacuity": "恒定染色也是合法输入，不要求恰好用尽三种颜色。",
+      "quantifiers": "任意固定起点的连续二十七个整数，每个位置任选三种颜色之一。",
+      "scope_and_credit": "第四段明确指定连续正整数，区间外的颜色不影响本结论。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当全部同色时可选前四个位置，单位差均合格。",
+      "clause": "terms",
+      "conclusion": "要求四项同时出现，不能以两组三项分别作为见证。",
+      "definitions": "四个存在量词分别表示所选数列的第一项至第四项。",
+      "dependencies": "有限序号自带上下界，无须额外假设数列项落在块内。",
+      "hypotheses": "三次相邻差的严格序约束共同保证四个位置互不相同。",
+      "nonvacuity": "长度二十七的区间确有四个互异项，存在量词的域足够大。",
+      "quantifiers": "给定任意三染色后存在四个属于该区间的有序位置。",
+      "scope_and_credit": "原段的四项是所选子序列的项数，不代表连续四个整数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "即使用到的颜色仅有一种，这三个等式仍然满足。",
+      "clause": "color",
+      "conclusion": "四项共同的颜色可随染色而变，未预先指定。",
+      "definitions": "三个相邻等式由传递性得到四个值全部相同。",
+      "dependencies": "使用等号的传递性即可从三个局部条件还原整体同色。",
+      "hypotheses": "颜色比较对同一张染色表执行，四项的颜色均为三元类型。",
+      "nonvacuity": "常值染色任选四项都满足颜色相等的约束。",
+      "quantifiers": "给定染色和选出的四个位置，检查每对相邻位置的颜色。",
+      "scope_and_credit": "原文要求单色序列，对其余二十三个位置的颜色没有要求。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零距离被排除，二十一允许出现而三十四已超出范围。",
+      "clause": "gap",
+      "conclusion": "因此可行距离恰为一、二、三、五、八、十三与二十一。",
+      "definitions": "要求位置严格递增，且后一个自然数值恰为前一个值加相应斐波那契数。",
+      "dependencies": "标准递推斐波那契数在正指标上从一开始，平移不改变差。",
+      "hypotheses": "从零到二十六的两个不同位置之间最多能相差二十六。",
+      "nonvacuity": "零和二十一是该块内的一对合法位置，满足正差值条件。",
+      "quantifiers": "每个位置对各自存在正的斐波那契指标。",
+      "scope_and_credit": "第四段的允许差值仍由定义段的斐波那契数集给出。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "第一与最后一步均被检查，允许三步都只跨越一个单位。",
+      "clause": "successive",
+      "conclusion": "不要求非相邻位置满足间隔条件，也不额外要求等差。",
+      "definitions": "三次调用同一差值谓词，指标由各自存在量词分别选取。",
+      "dependencies": "严格小于的传递性保证所选四项互异，差值谓词保证每一步合法。",
+      "hypotheses": "三个严格增大的位置对共享中间两项，形成一条完整的链。",
+      "nonvacuity": "零、一、三和六构成间隔一、二、三的有效位置链。",
+      "quantifiers": "对选定四个位置依次约束三个连续位置对的跳跃。",
+      "scope_and_credit": "四项差序列对应三次跳跃，准确保留第四段的有限结论。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ee9b3516cfee3ef83dd0519658312e47fbd5a58070047aa8a43959c70deac054",
+  "repository": "lean4human/L4H-20261215-154820-F31A-MonochromaticFibonacciGapsInTwentySevenConsecutiveIntegers",
+  "reviewer_operation": "site-review--DpBnSoVkkJ9a4f7--3i-xvghUEGUX2FMNlDgWac0zE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "将任意连续二十七个正整数按位置编号，从零开始至二十六。平移双向保持顺序与差值，故只需检查标准位置集的全部三染色。四个递增位置通过三个相邻颜色等式和三个独立间隔见证同时刻画，未添加任何固定步长条件。",
+  "source_digest": "e1679dbe2e8e021aac9247e683366ab37afbdfb440819fe91d2ea7c3b4d398ce",
+  "target_id": "proposition"
+}

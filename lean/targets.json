@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-154820-F31A-MonochromaticFibonacciGapsInTwentySevenConsecutiveIntegers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "b22e6dff152924592a8c978afbc2cddfbe2bba08b1b756508ebd1a6bde3bb7a8",
+      "source": {
+        "revision": "fd1f95085dd3b138ca4e5eab24c5aace310aab3e",
+        "path": "README.md",
+        "sha256": "e1679dbe2e8e021aac9247e683366ab37afbdfb440819fe91d2ea7c3b4d398ce",
+        "authors": [
+          "Bruce M. Landman",
+          "Aaron Robertson"
+        ],
+        "locator": "Open Problem Garden, node 1825, Discussion, fourth paragraph on 27 consecutive positive integers",
+        "prior_credit": "Bruce M. Landman and Aaron Robertson are the authors listed for the Open Problem Garden entry. Its fourth discussion paragraph records this finite result as known without identifying a separate proof or its author."
+      },
+      "reading": {
+        "en": {
+          "statement": "In every coloring of any block of 27 consecutive positive integers with three available colors, there are four strictly increasing integers of one color for which each of the three successive gaps is a positive Fibonacci number.",
+          "title": "Four terms of one color with Fibonacci gaps in every block of twenty-seven integers",
+          "value": "A fixed finite interval already forces a short monochromatic sequence even though three colors can prevent arbitrarily long ones. Giving each step its own Fibonacci index preserves the distinction from an arithmetic progression."
+        },
+        "zh": {
+          "statement": "任取连续 27 个正整数，用三种可选颜色任意染色，总能从中选出严格递增的四个同色数，使三个相邻差各自都是正斐波那契数。",
+          "title": "连续二十七个正整数三染色中的同色四项斐波那契差序列",
+          "value": "三种颜色可以阻止任意长的同色序列出现，但一个固定长度的区间已经能保证短序列存在。每个相邻差独立选取斐波那契下标，保留了与等差数列的区别。"
+        }
+      }
+    }
+  }
 }
